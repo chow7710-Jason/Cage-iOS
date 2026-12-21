@@ -47,7 +47,7 @@ jobs:
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleSupportedPlatforms:0' "$plist")" = iPhoneOS
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = "com.personal.cage.r${GITHUB_REPOSITORY_ID}"
           exe=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$plist")
-          lipo -verify_arch arm64 "$app/$exe"
+          lipo "$app/$exe" -verify_arch arm64
           mkdir -p "$RUNNER_TEMP/cage-ipa/Payload"
           ditto "$app" "$RUNNER_TEMP/cage-ipa/Payload/CageMobile.app"
           cd "$RUNNER_TEMP/cage-ipa"
